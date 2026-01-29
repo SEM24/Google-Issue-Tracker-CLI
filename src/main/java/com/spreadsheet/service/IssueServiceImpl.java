@@ -30,6 +30,7 @@ public class IssueServiceImpl implements IssueService {
         }
         issue.setStatus(Status.OPEN);
         issue.setCreatedAt(LocalDateTime.now());
+        issue.setUpdatedAt(null);
         return sheetsStorage.createIssue(issue);
     }
 

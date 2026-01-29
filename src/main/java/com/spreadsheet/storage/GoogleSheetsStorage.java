@@ -125,7 +125,8 @@ public class GoogleSheetsStorage implements StorageFacade {
         issue.setParentId(parentId.isEmpty() ? null : parentId);
         issue.setStatus(Status.valueOf(row.get(3).toString()));
         issue.setCreatedAt(LocalDateTime.parse(row.get(4).toString()));
-        issue.setUpdatedAt(LocalDateTime.parse(row.get(5).toString()));
+        String updatedAt = row.get(5).toString();
+        issue.setUpdatedAt(updatedAt.isEmpty() ? null : LocalDateTime.parse(updatedAt));
         return issue;
     }
 
@@ -136,7 +137,7 @@ public class GoogleSheetsStorage implements StorageFacade {
                 issue.getParentId() != null ? issue.getParentId() : "",
                 issue.getStatus().toString(),
                 issue.getCreatedAt().toString(),
-                issue.getUpdatedAt().toString()
+                issue.getUpdatedAt() != null ? issue.getUpdatedAt().toString() : ""
         );
     }
 }
